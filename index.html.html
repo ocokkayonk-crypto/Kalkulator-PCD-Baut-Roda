@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalkulator PCD Baut Roda</title>
+<style>
+:root{--bg:#f5f5f2;--card:#fff;--tx:#1c1c1a;--mu:#6b6b66;--ac:#d92b2b;--bd:#ddd;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#161615;--card:#222220;--tx:#f0f0ec;--mu:#9a9a94;--ac:#ff5a5a;--bd:#3a3a36;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161615;--card:#222220;--tx:#f0f0ec;--mu:#9a9a94;--ac:#ff5a5a;--bd:#3a3a36;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px}
+.w{max-width:460px;margin:0 auto}
+h1{font-size:1.3rem;margin:0 0 4px}
+p.s{color:var(--mu);margin:0 0 18px;font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:.85rem;color:var(--mu);margin-bottom:6px}
+input{width:100%;font-size:1.6rem;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
+.st{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.st button{padding:10px 0;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:1rem;cursor:pointer}
+.st button.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700}
+.res{text-align:center}
+.res .n{font-size:2.6rem;font-weight:700;color:var(--ac)}
+.res .f{color:var(--mu);font-size:.85rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+td,th{padding:8px 4px;border-bottom:1px solid var(--bd);text-align:left}
+th{color:var(--mu);font-weight:500;font-size:.8rem}
+tr.on td{color:var(--ac);font-weight:700}
+td:last-child,th:last-child{text-align:right}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Kalkulator PCD Baut Roda</h1>
+<p class="s">Masukkan jarak S, PCD langsung dihitung.</p>
+<div class="card">
+<label>Jumlah baut (stud)</label>
+<div class="st" id="st"></div>
+</div>
+<div class="card">
+<label for="s">Nilai S (jarak antar pusat 2 lubang baut yang berdekatan)</label>
+<input id="s" type="number" inputmode="decimal" step="any" min="0" placeholder="0">
+</div>
+<div class="card res">
+<div class="f">PCD</div>
+<div class="n" id="r">–</div>
+<div class="f" id="f"></div>
+</div>
+<div class="card">
+<table><thead><tr><th>Stud</th><th>Pengali</th><th>PCD</th></tr></thead><tbody id="t"></tbody></table>
+</div>
+</div>
+<script>
+const M={3:1.154,4:1.414,5:1.7012,6:2,8:2.313};
+let n=5;
+const st=document.getElementById('st'),si=document.getElementById('s'),r=document.getElementById('r'),f=document.getElementById('f'),t=document.getElementById('t');
+const fmt=x=>(Math.round(x*100)/100).toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2});
+function draw(){
+const s=parseFloat(si.value);
+st.innerHTML='';
+Object.keys(M).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.className=k==n?'on':'';b.onclick=()=>{n=+k;draw()};st.appendChild(b)});
+const ok=!isNaN(s)&&s>0;
+r.textContent=ok?fmt(s*M[n]):'–';
+f.textContent=ok?'S × '+M[n]+' ('+n+' stud)':'';
+t.innerHTML=Object.keys(M).map(k=>'<tr class="'+(k==n?'on':'')+'"><td>'+k+' stud</td><td>× '+M[k]+'</td><td>'+(ok?fmt(s*M[k]):'–')+'</td></tr>').join('');
+}
+si.addEventListener('input',draw);draw();
+</script>
+</body>
+</html>
